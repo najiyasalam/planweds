@@ -11,12 +11,71 @@ import {
   INVITATION_STATUSES,
 } from '../../types/schema';
 import {
+  buildWhatsAppInviteMessage,
+  buildWhatsAppUrl,
   findDuplicateGuest,
   formatPhoneDisplay,
   getGuestEventCount,
   normalizePhone,
 } from '../../utils/helpers';
 import { useWedding } from '../../context/WeddingContext';
+
+function cleanWhatsAppPhone(rawPhone) {
+  let digits = normalizePhone(rawPhone);
+  if (digits.length === 10) digits = `91${digits}`;
+  return digits;
+}
+
+function buildImmediateInviteMessage(guest, events) {
+  const invitedKeys = EVENT_KEYS.filter((key) => events[key]?.invited);
+
+  if (invitedKeys.length === 3) {
+    return `Assalamu Alaikum *${guest.name}*,
+
+With hearts full of gratitude, we would be honored to have you join us for *all three celebrations* of the wedding of *Mufas & Najiya*:
+
+• *Mehendi Night* — January 23, 2027
+Venue: Najiya's Residence, Koottil, Mankada
+
+• *Nikkah* — January 24, 2027 (11:30 AM – 2:00 PM)
+Venue: Heavens Convention Centre, Makkaraparamba
+
+• *Reception* — January 24, 2027 (7:30 PM – 11:30 PM)
+Venue: Heavens Convention Centre, Makkaraparamba
+
+For full details and directions, please visit our wedding invitation:
+https://najiyasalam.github.io/Wedding_invitation/
+
+Your presence is the greatest gift we could ask for, and we look forward to welcoming you warmly.
+
+Warm regards,
+*Najiya & Her Family*`;
+  }
+
+  return buildWhatsAppInviteMessage(guest, null, {
+    mehendi: {
+      title: 'Mehendi Night',
+      dateLabel: 'January 23, 2027',
+      venue: "Najiya's Residence, Koottil, Mankada",
+      startTime: '',
+      endTime: '',
+    },
+    nikkah: {
+      title: 'Nikkah',
+      dateLabel: 'January 24, 2027',
+      venue: 'Heavens Convention Centre, Makkaraparamba',
+      startTime: '10:30 AM',
+      endTime: '2:00 PM',
+    },
+    reception: {
+      title: 'Reception',
+      dateLabel: 'January 24, 2027',
+      venue: 'Heavens Convention Centre, Makkaraparamba',
+      startTime: '11:30 AM',
+      endTime: '2:30 PM',
+    },
+  }, { coupleNames: 'Mufas & Najiya', hostLine: 'With the blessings of our families' });
+}
 
 function buildInitialForm(guest) {
   if (guest) {
@@ -70,11 +129,13 @@ export default function GuestFormModal({ open, onClose, editingGuest, onEditExis
   const { state, addGuest, updateGuest } = useWedding();
   const [form, setForm] = useState(() => buildInitialForm(editingGuest));
   const [error, setError] = useState('');
+  const [sendInviteAfterAdding, setSendInviteAfterAdding] = useState(false);
 
   useEffect(() => {
     if (open) {
       setForm(buildInitialForm(editingGuest));
       setError('');
+      setSendInviteAfterAdding(false);
     }
   }, [open, editingGuest]);
 
@@ -138,6 +199,18 @@ export default function GuestFormModal({ open, onClose, editingGuest, onEditExis
     e.preventDefault();
     setError('');
 
+    if (sendInviteAfterAdding) {
+      const cleanedPhone = normalizePhone(form.phone);
+      if (!cleanedPhone) {
+        setError('WhatsApp number is required to send the invite');
+        return;
+      }
+      if (cleanedPhone.length < 10 || cleanedPhone.length > 15) {
+        setError('Please enter a valid WhatsApp phone number');
+        return;
+      }
+    }
+
     if (!form.name.trim()) {
       setError('Please enter a full name or head of family name.');
       return;
@@ -158,7 +231,7 @@ export default function GuestFormModal({ open, onClose, editingGuest, onEditExis
       name: form.name.trim(),
       type: form.type,
       defaultCount: isIndividual ? 1 : Math.max(1, Number(form.defaultCount) || 1),
-      phone: normalizePhone(form.phone),
+      phone: sendInviteAfterAdding ? cleanWhatsAppPhone(form.phone) : normalizePhone(form.phone),
       side: form.side,
       category: form.category,
       invitationStatus: form.invitationStatus,
@@ -187,6 +260,15 @@ export default function GuestFormModal({ open, onClose, editingGuest, onEditExis
       setError('A matching guest already exists in your Master Guest List.');
       return;
     }
+    if (sendInviteAfterAdding) {
+      const message = buildImmediateInviteMessage(payload, payload.events);
+      const url = buildWhatsAppUrl(payload.phone, message);
+      if (url) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+    }
+    setSendInviteAfterAdding(false);
+    setForm(buildInitialForm(null));
     onClose();
   };
 
@@ -326,18 +408,28 @@ export default function GuestFormModal({ open, onClose, editingGuest, onEditExis
 
           <div>
             <label className="block text-xs font-medium text-[#575148] mb-1.5">
-              WhatsApp / Phone Number
+              WhatsApp / Phone Number {sendInviteAfterAdding && <span className="text-[#9C7B3E]">*</span>}
             </label>
             <input
               type="tel"
               value={form.phone}
               onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))}
               placeholder="e.g., 919848011201"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E2DAD0] text-sm text-[#23211E] placeholder:text-[#A9A298] focus:outline-none focus:border-[#C5A059] focus:ring-2 focus:ring-[#C5A059]/15 tabular-nums"
+              aria-invalid={sendInviteAfterAdding && !normalizePhone(form.phone)}
+              className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#23211E] placeholder:text-[#A9A298] focus:outline-none focus:border-[#C5A059] focus:ring-2 focus:ring-[#C5A059]/15 tabular-nums ${
+                sendInviteAfterAdding && !normalizePhone(form.phone)
+                  ? 'border-[#C58A84]'
+                  : 'border-[#E2DAD0]'
+              }`}
             />
             <p className="text-[11px] text-[#8C857A] mt-1">
               Normalized to digits for duplicate guard &amp; WhatsApp links (include country code).
             </p>
+            {sendInviteAfterAdding && !normalizePhone(form.phone) && (
+              <p className="text-[11px] font-medium text-[#9F5252] mt-1">
+                WhatsApp number is required to send the invite
+              </p>
+            )}
           </div>
 
           <div>
@@ -383,6 +475,23 @@ export default function GuestFormModal({ open, onClose, editingGuest, onEditExis
             </select>
           </div>
         </div>
+
+        {!isEditing && (
+          <label className="flex items-center gap-3 rounded-2xl border border-[#EAE4DC] bg-white/70 px-4 py-3 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={sendInviteAfterAdding}
+              onChange={(e) => {
+                setSendInviteAfterAdding(e.target.checked);
+                if (e.target.checked) setError('');
+              }}
+              className="h-4 w-4 rounded border-[#CFC5B6] text-[#9C7B3E] focus:ring-[#C5A059]"
+            />
+            <span className="text-sm font-medium text-[#575148]">
+              Send invite via WhatsApp after adding
+            </span>
+          </label>
+        )}
 
         {/* Event Assignments */}
         <div>
