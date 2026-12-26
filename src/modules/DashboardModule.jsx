@@ -14,6 +14,7 @@ import {
 import { useWedding } from '../context/WeddingContext';
 import { EVENT_KEYS, EVENT_META_SHORT } from '../types/schema';
 import { formatCurrency, getCountdownParts, formatDateShort } from '../utils/helpers';
+import { PlanWedsLogo } from '../WeddingPlanner';
 
 function CountdownBlock({ label, value }) {
   return (
@@ -44,7 +45,7 @@ export default function DashboardModule({ onAddGuest }) {
   }, []);
 
   const mehendiCd = getCountdownParts(state.events.mehendi.targetIso, nowMs);
-  const weddingCd = getCountdownParts(state.events.nikkah.targetIso, nowMs);
+  const nikkahCd = getCountdownParts(state.events.nikkah.targetIso, nowMs);
 
   const upcomingTasks = state.checklist
     .filter((t) => !t.completed)
@@ -113,12 +114,9 @@ export default function DashboardModule({ onAddGuest }) {
               <Sparkles className="w-3 h-3" />
               January 23–24, 2027 • {state.profile.city}
             </div>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.04]">
-              {state.profile.coupleNames}
-            </h2>
+            <PlanWedsLogo className="[&>span]:text-white [&>span]:text-3xl sm:[&>span]:text-4xl" />
             <p className="text-sm sm:text-[15px] text-white/75 mt-3 leading-relaxed max-w-md">
-              Three timeless celebrations, one serene guest suite. Track invitations,
-              RSVPs, hospitality, and budgets with effortless clarity.
+              Your Complete Wedding Planning &amp; Guest Management Dashboard
             </p>
             <div className="flex flex-wrap items-center gap-2.5 mt-6">
               <button
@@ -160,18 +158,18 @@ export default function DashboardModule({ onAddGuest }) {
             <div className="rounded-2xl bg-white/[0.06] border border-white/12 p-4 backdrop-blur-sm">
               <div className="flex items-center justify-between gap-3 mb-3">
                 <span className="text-xs font-medium text-[#DFC896] tracking-wide">
-                  Nikkah &amp; Reception
+                  Nikkah &amp; Bride Side Reception
                 </span>
                 <span className="text-[11px] text-white/60">Jan 24, 2027</span>
               </div>
-              {weddingCd.isPast ? (
+              {nikkahCd.isPast ? (
                 <p className="font-display text-2xl text-[#DFC896]">Celebrating Today</p>
               ) : (
                 <div className="flex items-center gap-2">
-                  <CountdownBlock label="Days" value={weddingCd.days} />
-                  <CountdownBlock label="Hrs" value={weddingCd.hours} />
-                  <CountdownBlock label="Min" value={weddingCd.minutes} />
-                  <CountdownBlock label="Sec" value={weddingCd.seconds} />
+                  <CountdownBlock label="Days" value={nikkahCd.days} />
+                  <CountdownBlock label="Hrs" value={nikkahCd.hours} />
+                  <CountdownBlock label="Min" value={nikkahCd.minutes} />
+                  <CountdownBlock label="Sec" value={nikkahCd.seconds} />
                 </div>
               )}
             </div>

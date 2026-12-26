@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { NAV_ITEMS } from '../../types/schema';
 import { useWedding } from '../../context/WeddingContext';
+import { PlanWedsLogo } from '../../WeddingPlanner';
 
 const ICONS = {
   LayoutDashboard,
@@ -52,38 +53,9 @@ export default function Sidebar() {
       {/* Brand header */}
       <div className={`px-4 pt-6 pb-5 border-b border-[#EFEAE2] flex items-center ${sidebarCollapsed ? 'justify-center' : 'justify-between'}`}>
         {!sidebarCollapsed ? (
-          <div className="min-w-0">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#C5A059] to-[#A6823F] text-white flex items-center justify-center font-display text-lg font-semibold tracking-wider shadow-sm shrink-0">
-                {(state.profile.coupleNames || 'M & N')
-                  .split('&')
-                  .map((s) => s.trim()[0])
-                  .filter(Boolean)
-                  .slice(0, 2)
-                  .join('')}
-              </div>
-              <div className="min-w-0">
-                <p className="font-heading text-[17px] font-medium text-[#23211E] truncate leading-tight">
-                  {state.profile.coupleNames}
-                </p>
-                <p className="text-[11px] uppercase tracking-[0.14em] text-[#A6823F] font-medium mt-0.5">
-                  Jan 23–24, 2027
-                </p>
-              </div>
-            </div>
-          </div>
+          <PlanWedsLogo />
         ) : (
-          <div
-            title={`${state.profile.coupleNames} • Jan 23–24, 2027`}
-            className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#C5A059] to-[#A6823F] text-white flex items-center justify-center font-display text-lg font-semibold tracking-wider shadow-sm"
-          >
-            {(state.profile.coupleNames || 'M & N')
-              .split('&')
-              .map((s) => s.trim()[0])
-              .filter(Boolean)
-              .slice(0, 2)
-              .join('')}
-          </div>
+          <PlanWedsLogo className="[&>span]:hidden" />
         )}
         {!sidebarCollapsed && (
           <button

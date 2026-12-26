@@ -2,9 +2,10 @@ import React from 'react';
 import { UserPlus, Calendar } from 'lucide-react';
 import { useWedding } from '../../context/WeddingContext';
 import { getCountdownParts } from '../../utils/helpers';
+import { PlanWedsLogo } from '../../WeddingPlanner';
 
 const PAGE_TITLES = {
-  dashboard: { title: 'Wedding Suite Overview', subtitle: 'Your calm, single-source-of-truth command center' },
+  dashboard: { title: 'Wedding Planning & Guest Management', subtitle: 'Your Complete Wedding Planning & Guest Management Dashboard' },
   guests: { title: 'Master Guest List', subtitle: 'One record per family or individual — zero duplication across events' },
   invitations: { title: 'Invitation Tracker', subtitle: 'Delivery status and dynamic WhatsApp invites tailored to each guest' },
   events: { title: 'Event Management', subtitle: 'Schedules, venues, dress codes, and guest rosters for all three functions' },
@@ -27,9 +28,7 @@ export default function TopBar({ onQuickAddGuest }) {
       <div className="max-w-[1400px] mx-auto flex items-center justify-between gap-4">
         <div className="min-w-0">
           <div className="flex items-center gap-2 lg:hidden mb-0.5">
-            <span className="text-[10.5px] uppercase tracking-[0.16em] text-[#A6823F] font-semibold">
-              {state.profile.coupleNames} • Jan 23–24, 2027
-            </span>
+            <PlanWedsLogo className="[&>span]:text-lg" />
           </div>
           <h1 className="font-heading text-xl sm:text-2xl font-medium text-[#23211E] tracking-tight truncate">
             {meta.title}

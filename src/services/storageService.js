@@ -95,6 +95,8 @@ function migrateEventLocation(eventKey, rawEvent, fallbackEvent) {
       event.address = 'Mankada, Malappuram, Kerala';
       event.mapLink = 'https://maps.google.com/?q=Mankada+Malappuram+Kerala';
     }
+    event.targetIso = '2027-01-24T10:30:00+05:30';
+    event.startTime = '10:30 AM';
   }
   if (eventKey === 'reception') {
     if (
@@ -106,6 +108,10 @@ function migrateEventLocation(eventKey, rawEvent, fallbackEvent) {
       event.address = 'Mankada, Malappuram, Kerala';
       event.mapLink = 'https://maps.google.com/?q=Mankada+Malappuram+Kerala';
     }
+    event.title = 'Bride Side Reception';
+    event.targetIso = '2027-01-24T11:30:00+05:30';
+    event.startTime = '11:30 AM';
+    event.endTime = '2:30 PM';
   }
   return event;
 }

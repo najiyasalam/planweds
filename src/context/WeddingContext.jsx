@@ -26,11 +26,10 @@ export function WeddingProvider({ children }) {
     storageService.save(state);
   }, [state]);
 
-  // Keep browser tab title aligned with edited couple names
+  // Keep the browser tab title aligned with the PlanWeds brand
   useEffect(() => {
-    const names = state.profile.coupleNames || 'Mufas & Najiya';
-    document.title = `${names} — Wedding Planning Suite | Jan 23–24, 2027`;
-  }, [state.profile.coupleNames]);
+    document.title = 'PlanWeds';
+  }, []);
 
   const dismissToast = useCallback((id) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));

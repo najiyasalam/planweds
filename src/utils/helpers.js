@@ -148,9 +148,9 @@ export function buildWhatsAppInviteMessage(guest, templates, eventsMeta, wedding
     if (comboKey === 'mehendi+nikkah+reception') {
       const timePart =
         k === 'nikkah'
-          ? ' (11:30 AM – 2:00 PM)'
+          ? ' (10:30 AM – 2:00 PM)'
           : k === 'reception'
-            ? ' (7:30 PM – 11:30 PM)'
+            ? ' (11:30 AM – 2:30 PM)'
             : '';
       const venue = k === 'mehendi'
         ? "Najiya's Residence, Koottil, Mankada"
