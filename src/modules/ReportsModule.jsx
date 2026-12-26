@@ -220,7 +220,7 @@ export default function ReportsModule() {
         {/* 4. Category Breakdown */}
         <div className="luxury-card rounded-3xl p-5 sm:p-6 print-break-inside-avoid">
           <h4 className="font-heading text-xl font-medium text-[#23211E]">Guest Categories</h4>
-          <p className="text-xs text-[#6E685F] mt-0.5 mb-4">Relatives, Friends, Colleagues, Neighbors &amp; VIPs</p>
+          <p className="text-xs text-[#6E685F] mt-0.5 mb-4">Relatives, Friends, Colleagues, Neighbors, VIPs &amp; Others</p>
           <div className="h-64">
             {categoryData.length > 0 ? (
               <ResponsiveContainer width="100%" height="100%">

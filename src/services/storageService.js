@@ -23,7 +23,7 @@ function sanitizeGuest(g) {
     defaultCount,
     phone: normalizePhone(g.phone || ''),
     side: ['Bride', 'Groom', 'Mutual'].includes(g.side) ? g.side : 'Mutual',
-    category: ['Relatives', 'Friends', 'Colleagues', 'Neighbors', 'VIP'].includes(g.category)
+    category: ['Relatives', 'Friends', 'Colleagues', 'Neighbors', 'VIP', 'Others'].includes(g.category)
       ? g.category
       : 'Friends',
     events: {

@@ -199,7 +199,7 @@ export default function BackupModule() {
             defaultCount: defCount,
             phone,
             side: ['Bride', 'Groom', 'Mutual'].includes(rec['Side']) ? rec['Side'] : 'Mutual',
-            category: ['Relatives', 'Friends', 'Colleagues', 'Neighbors', 'VIP'].includes(rec['Category'])
+            category: ['Relatives', 'Friends', 'Colleagues', 'Neighbors', 'VIP', 'Others'].includes(rec['Category'])
               ? rec['Category']
               : 'Friends',
             events: {

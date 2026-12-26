@@ -11,7 +11,7 @@ export const EVENT_META_SHORT = {
 
 export const GUEST_TYPES = ['Family', 'Individual'];
 export const GUEST_SIDES = ['Bride', 'Groom', 'Mutual'];
-export const GUEST_CATEGORIES = ['Relatives', 'Friends', 'Colleagues', 'Neighbors', 'VIP'];
+export const GUEST_CATEGORIES = ['Relatives', 'Friends', 'Colleagues', 'Neighbors', 'VIP', 'Others'];
 export const RSVP_STATUSES = ['Pending', 'Confirmed', 'Declined'];
 export const INVITATION_STATUSES = ['Not Sent', 'Card Printed', 'Digital Sent', 'Hand Delivered'];
 
